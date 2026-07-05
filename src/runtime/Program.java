@@ -510,6 +510,7 @@ public class Program {
                 player.getFullName(),
                 totalPoints);
     }
+    }
 
     
 
