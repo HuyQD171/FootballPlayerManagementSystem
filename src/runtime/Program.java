@@ -395,8 +395,8 @@ public class Program {
                 "Enter Performance ID: ");
         int goals = InputUtil.readIntMin(sc, "Enter Goals: ", 0);
         int assists = InputUtil.readIntMin(sc, "Enter Assists: ", 0);
-        int yellowCards = InputUtil.readIntMin(sc, "Enter Yellow Cards: ", 0);
-        int redCards = InputUtil.readIntMin(sc, "Enter Red Cards: ", 0);
+        int yellowCards = InputUtil.readIntInRange(sc, "Enter Yellow Cards: ", 0, 2);
+        int redCards = InputUtil.readIntInRange(sc, "Enter Red Cards: ", 0, 1);
         int minutesPlayed = InputUtil.readIntInRange(sc,
                 "Enter Minutes Played: ", 0, 120);
 
