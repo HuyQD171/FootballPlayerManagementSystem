@@ -6,7 +6,6 @@ import model.TrainingSession;
 import java.time.LocalDate;
 import java.util.List;
 import storage.DataStore;
-import util.InputUtil;
 
 public class TrainingService {
 
@@ -61,7 +60,7 @@ public class TrainingService {
     }
 
     public TrainingSession findById(String sessionId) {
-        if (InputUtil.isBlank(sessionId)) {
+        if (isBlank(sessionId)) {
             return null;
         }
 
@@ -74,7 +73,7 @@ public class TrainingService {
     }
 
     public AttendanceRecord findAttendanceById(String attendanceId) {
-        if (InputUtil.isBlank(attendanceId)) {
+        if (isBlank(attendanceId)) {
             return null;
         }
 
@@ -92,5 +91,9 @@ public class TrainingService {
 
     public List<AttendanceRecord> getAttendanceRecords() {
         return dataStore.getAttendanceRecords();
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 }

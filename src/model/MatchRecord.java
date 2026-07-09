@@ -32,11 +32,6 @@ public class MatchRecord {
         performanceRecords.add(record);
     }
 
-    public void displayInfo() {
-        System.out.printf("%-5s | %-12s | %-20s | %-8s%n",
-                matchId, matchDate, opponentTeam, matchType);
-    }
-
     public String getMatchId() {
         return matchId;
     }

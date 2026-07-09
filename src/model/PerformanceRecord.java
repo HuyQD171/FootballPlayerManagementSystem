@@ -35,12 +35,6 @@ public class PerformanceRecord {
         return points;
     }
 
-    public void displayInfo() {
-        System.out.printf("%-5s | %-20s | %5d | %7d | %6d | %4d | %7d | %6d%n",
-                performanceId, player.getFullName(), goals, assists,
-                yellowCards, redCards, minutesPlayed, calculatePerformancePoints());
-    }
-
     public String getPerformanceId() {
         return performanceId;
     }

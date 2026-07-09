@@ -1,5 +1,35 @@
-A001|P001|T001|true|On time
-A002|P002|T001|true|Good effort
-A003|P003|T002|false|Medical leave
-moi|Ptest|0121|false|tets
-buoi1|moi|buoimoi|true|chăm ch?
+A001|P001|T001|true|On time - led warm up
+A002|P002|T001|true|Sharp reflex drills
+A003|P003|T001|true|Strong defensive communication
+A004|P004|T001|true|Controlled midfield tempo
+A005|P005|T001|true|Good pressing intensity
+A006|P006|T001|true|Accurate short passing
+A007|P007|T001|true|Excellent finishing focus
+A008|P008|T001|false|Personal leave
+A009|P009|T002|true|Won most aerial duels
+A010|P010|T002|true|Improved positioning
+A011|P011|T002|true|High sprint output
+A012|P012|T002|false|Injury treatment
+A013|P001|T002|true|Extra shooting practice
+A014|P004|T002|true|Leadership in tactical shape
+A015|P002|T003|true|Completed recovery plan
+A016|P003|T003|true|Fitness test passed
+A017|P005|T003|true|Good stamina result
+A018|P006|T003|false|Minor illness
+A019|P007|T003|true|Strong gym session
+A020|P011|T003|true|Professional attitude
+A021|P001|T004|true|Scored in drill game
+A022|P004|T004|true|Assisted two drill goals
+A023|P007|T004|true|Clinical finishing
+A024|P008|T004|true|Fast wing movement
+A025|P010|T004|true|Creative through balls
+A026|P011|T004|true|Top sprint speed
+A027|P001|T005|true|Corner routine captain
+A028|P003|T005|true|Near-post defending
+A029|P005|T005|true|Marked set pieces well
+A030|P009|T005|true|Clearance practice strong
+A031|P012|T005|false|Still injured
+A032|P002|T006|true|Clean sheet in simulation
+A033|P004|T006|true|Controlled build-up play
+A034|P007|T006|true|Hat-trick in simulation
+A035|P011|T006|true|Created many chances

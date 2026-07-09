@@ -1,6 +1,12 @@
-P001|Star|Nguyen QUoc An|24|Vietnam|FW|10|2.5E7|Active
-P002|Regular|Tran Minh Binh|21|Vietnam|GK|1|1.2E7|Active
-P003|Regular|Le Quang Cuong|23|Vietnam|DF|4|1.4E7|Active
-P004|Star|Pham Duc Duy|26|Vietnam|MF|8|2.2E7|Inactive
-Ptest|Star|Dong Moi|20|sing|DF|12|70.0|Active
-moi|Regular|moi test|100|moi|FW|13|100.0|Active
+P001|Star|Nguyen Quoc An|24|Vietnam|FW|10|25000000|Active
+P002|Regular|Tran Minh Binh|22|Vietnam|GK|1|12000000|Active
+P003|Regular|Le Quang Cuong|25|Vietnam|DF|4|14500000|Active
+P004|Star|Pham Duc Duy|26|Vietnam|MF|8|22000000|Active
+P005|Regular|Hoang Gia Huy|23|Vietnam|DF|5|15000000|Active
+P006|Regular|Do Tuan Kiet|21|Vietnam|MF|14|13000000|Active
+P007|Star|Le Minh Khoi|27|Vietnam|ST|9|28000000|Active
+P008|Regular|Nguyen Hai Long|20|Vietnam|FW|11|11000000|Active
+P009|Regular|Pham Bao Nam|28|Vietnam|DF|6|16000000|Active
+P010|Regular|Tran Quang Phuc|24|Vietnam|MF|16|13500000|Active
+P011|Star|Marcus Silva|29|Brazil|FW|7|32000000|Active
+P012|Regular|Kim Min Jae|26|Korea|DF|3|18000000|Injured

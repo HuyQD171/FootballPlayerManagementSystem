@@ -20,11 +20,6 @@ public class AttendanceRecord {
         setNote(note);
     }
 
-    public void displayInfo() {
-        System.out.printf("%-8s | %-20s | %-8s | %-20s%n",
-                attendanceId, player.getFullName(), present, note);
-    }
-
     public String getAttendanceId() {
         return attendanceId;
     }

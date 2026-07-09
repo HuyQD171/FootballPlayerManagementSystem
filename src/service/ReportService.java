@@ -38,45 +38,7 @@ public class ReportService {
         return rows;
     }
 
-    public TopScorerReport generateTopScorerReport(List<Player> players) {
-
-        Player topPlayer = null;
-        int maxGoals = -1;
-
-        if (players != null) {
-
-            for (Player player : players) {
-
-                if (player == null) {
-                    continue;
-                }
-
-                int goals = 0;
-
-                if (player.getPerformanceRecords() != null) {
-
-                    for (PerformanceRecord record : player.getPerformanceRecords()) {
-
-                        if (record != null) {
-                            goals += record.getGoals();
-                        }
-
-                    }
-                }
-
-                if (goals > maxGoals) {
-                    maxGoals = goals;
-                    topPlayer = player;
-                }
-            }
-        }
-
-        return new TopScorerReport(topPlayer, maxGoals < 0 ? 0 : maxGoals);
-    }
-
-    public List<Player> sortPlayersByPerformanceDesc(List<Player> players,
-                                                     int month,
-                                                     int year) {
+    public List<Player> sortPlayersByTotalPerformanceDesc(List<Player> players) {
 
         List<Player> sortedPlayers = new ArrayList<>();
 
@@ -92,8 +54,8 @@ public class ReportService {
             public int compare(Player p1, Player p2) {
 
                 return Integer.compare(
-                        calculateMonthlyPerformancePoints(p2, month, year),
-                        calculateMonthlyPerformancePoints(p1, month, year)
+                        calculateTotalPerformancePoints(p2),
+                        calculateTotalPerformancePoints(p1)
                 );
             }
         });
@@ -183,22 +145,4 @@ public class ReportService {
         }
     }
 
-    public static class TopScorerReport {
-
-        private final Player player;
-        private final int goals;
-
-        public TopScorerReport(Player player, int goals) {
-            this.player = player;
-            this.goals = goals;
-        }
-
-        public Player getPlayer() {
-            return player;
-        }
-
-        public int getGoals() {
-            return goals;
-        }
-    }
 }

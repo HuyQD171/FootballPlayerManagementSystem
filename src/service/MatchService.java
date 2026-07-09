@@ -6,7 +6,6 @@ import model.Player;
 import java.time.LocalDate;
 import java.util.List;
 import storage.DataStore;
-import util.InputUtil;
 import config.SystemConfig;
 
 public class MatchService {
@@ -115,7 +114,7 @@ public class MatchService {
 
     public MatchRecord findById(String matchId) {
 
-        if (InputUtil.isBlank(matchId)) {
+        if (isBlank(matchId)) {
             return null;
         }
 
@@ -131,7 +130,7 @@ public class MatchService {
 
     public PerformanceRecord findPerformanceById(String performanceId) {
 
-        if (InputUtil.isBlank(performanceId)) {
+        if (isBlank(performanceId)) {
             return null;
         }
 
@@ -178,5 +177,9 @@ public class MatchService {
         }
 
         return false;
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 }

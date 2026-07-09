@@ -31,11 +31,6 @@ public class TrainingSession {
         }
     }
 
-    public void displayInfo() {
-        System.out.printf("%-8s | %-12s | %-15s | %-20s%n",
-                sessionId, trainingDate, location, topic);
-    }
-
     public String getSessionId() {
         return sessionId;
     }

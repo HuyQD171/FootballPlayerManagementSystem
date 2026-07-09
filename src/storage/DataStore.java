@@ -27,7 +27,6 @@ public class DataStore {
     private final List<PerformanceRecord> performanceRecords;
 
     public DataStore() {
-        DataSeeder.seedIfNeeded();
         players = playerRepository.load();
         trainingSessions = trainingSessionRepository.load();
         matches = matchRepository.load();

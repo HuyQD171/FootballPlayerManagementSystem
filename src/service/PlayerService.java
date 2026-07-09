@@ -5,7 +5,6 @@ import model.RegularPlayer;
 import model.StarPlayer;
 import java.util.List;
 import storage.DataStore;
-import util.InputUtil;
 
 public class PlayerService {
 
@@ -111,7 +110,7 @@ public class PlayerService {
     }
 
     public Player findById(String playerId) {
-        if (InputUtil.isBlank(playerId)) {
+        if (isBlank(playerId)) {
             return null;
         }
 
@@ -136,5 +135,9 @@ public class PlayerService {
             }
         }
         return false;
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 }

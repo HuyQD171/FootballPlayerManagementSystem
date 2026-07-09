@@ -19,12 +19,10 @@ public class StarPlayer extends Player {
     }
 
     public static void setBonusMultiplier(double multiplier) {
-        if (multiplier > 0) {
-            bonusMultiplier = multiplier;
-            System.out.println("Updated bonus multiplier to: " + multiplier);
-        } else {
-            System.out.println("Bonus multiplier must be greater than 0!");
+        if (multiplier <= 0) {
+            throw new RuntimeException("Bonus multiplier must be greater than 0!");
         }
+        bonusMultiplier = multiplier;
     }
 
     @Override
