@@ -24,7 +24,7 @@ public class PlayerView {
             System.out.println("1. Add Player");
             System.out.println("2. Update Player");
             System.out.println("3. Search Player By ID");
-            System.out.println("4. Deactivate Player");
+            System.out.println("4. Change Player Status");
             System.out.println("5. Display Players");
             System.out.println("0. Back");
 
@@ -41,7 +41,7 @@ public class PlayerView {
                     searchPlayerById();
                     break;
                 case 4:
-                    deactivatePlayer();
+                    changePlayerStatus();
                     break;
                 case 5:
                     displayPlayers();
@@ -102,10 +102,13 @@ public class PlayerView {
         displayPlayerRow(player);
     }
 
-    private void deactivatePlayer() {
+    private void changePlayerStatus() {
         String playerId = InputUtil.readRequiredString(sc,
-                "Enter Player ID to deactivate: ");
-        System.out.println(playerService.deactivatePlayer(playerId));
+                "Enter Player ID to change status: ");
+        String status = InputUtil.readOption(sc,
+                "Enter New Status (Active/Inactive/Injured): ",
+                "Active", "Inactive", "Injured");
+        System.out.println(playerService.changePlayerStatus(playerId, status));
     }
 
     private void displayPlayers() {

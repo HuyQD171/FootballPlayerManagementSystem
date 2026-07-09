@@ -92,17 +92,25 @@ public class PlayerService {
         }
     }
 
-    public String deactivatePlayer(String playerId) {
+    public String changePlayerStatus(String playerId, String status) {
         Player player = findById(playerId);
         if (player == null) {
             return "Player not found.";
         }
 
+        if (!isValidStatus(status)) {
+            return "Status must be Active, Inactive, or Injured.";
+        }
+
         String oldStatus = player.getStatus();
+        if (oldStatus != null && oldStatus.equalsIgnoreCase(status)) {
+            return "Player is already " + oldStatus + ".";
+        }
+
         try {
-            player.setStatus("Inactive");
+            player.setStatus(status);
             dataStore.savePlayers();
-            return "Player deactivated successfully!";
+            return "Player status updated successfully!";
         } catch (RuntimeException e) {
             player.setStatus(oldStatus);
             return e.getMessage();
@@ -135,6 +143,12 @@ public class PlayerService {
             }
         }
         return false;
+    }
+
+    private boolean isValidStatus(String status) {
+        return "Active".equalsIgnoreCase(status)
+                || "Inactive".equalsIgnoreCase(status)
+                || "Injured".equalsIgnoreCase(status);
     }
 
     private boolean isBlank(String value) {
