@@ -457,60 +457,93 @@ public class Program {
     }
 
     private static void generateSalaryReport() {
-        List<ReportService.SalaryReportRow> rows = reportService.generateSalaryReport(playerService.getPlayers());
 
-        System.out.println("\n=++= PLAYER SALARY REPORT =++=");
-        if (rows.isEmpty()) {
-            System.out.println("No players available.");
-            return;
-        }
+    int month = InputUtil.readIntInRange(sc,
+            "Enter month (1-12): ", 1, 12);
 
-        System.out.println("-----------------------------------------------------------------------------------------------");
-        System.out.printf("%-10s | %-25s | %-10s | %-18s | %-12s | %-15s%n",
-                "Player ID", "Name", "Type", "Performance Points", "Bonus", "Monthly Salary");
-        System.out.println("-----------------------------------------------------------------------------------------------");
-        for (ReportService.SalaryReportRow row : rows) {
-            Player player = row.getPlayer();
-            System.out.printf("%-10s | %-25s | %-10s | %-18d | %-12.2f | %-15.2f%n",
-                    player.getPlayerId(),
-                    player.getFullName(),
-                    player.getPlayerType(),
-                    row.getTotalPoints(),
-                    row.getBonus(),
-                    row.getMonthlySalary());
-        }
-        System.out.println("-----------------------------------------------------------------------------------------------");
+    int year = InputUtil.readIntMin(sc,
+            "Enter year: ", 2000);
+
+    List<ReportService.SalaryReportRow> rows =
+            reportService.generateSalaryReport(
+                    playerService.getPlayers(),
+                    month,
+                    year);
+
+    System.out.println("\n=++= PLAYER SALARY REPORT =++=");
+
+    if (rows.isEmpty()) {
+        System.out.println("No players available.");
+        return;
     }
 
-    private static void generateTopScorerReport() {
-        ReportService.TopScorerReport report = reportService.generateTopScorerReport(playerService.getPlayers());
-//a
-        System.out.println("\n=++= TOP SCORER REPORT =++=");
-        if (report.getPlayer() == null) {
-            System.out.println("No valid player records.");
-            return;
-        }
+    System.out.println("-----------------------------------------------------------------------------------------------");
+    System.out.printf("%-10s | %-25s | %-10s | %-18s | %-12s | %-15s%n",
+            "Player ID", "Name", "Type", "Performance Points", "Bonus", "Monthly Salary");
+    System.out.println("-----------------------------------------------------------------------------------------------");
 
-        System.out.println("Player: " + report.getPlayer().getFullName());
-        System.out.println("Goals : " + report.getGoals());
-        System.out.println("\n===== PLAYERS SORTED BY PERFORMANCE POINTS =====");
+    for (ReportService.SalaryReportRow row : rows) {
+
+        Player player = row.getPlayer();
+
+        System.out.printf("%-10s | %-25s | %-10s | %-18d | %-12.2f | %-15.2f%n",
+                player.getPlayerId(),
+                player.getFullName(),
+                player.getPlayerType(),
+                row.getTotalPoints(),
+                row.getBonus(),
+                row.getMonthlySalary());
+    }
+
+    System.out.println("-----------------------------------------------------------------------------------------------");
+}
+
+    private static void generateTopScorerReport() {
+
+    ReportService.TopScorerReport report =
+            reportService.generateTopScorerReport(playerService.getPlayers());
+
+    System.out.println("\n=++= TOP SCORER REPORT =++=");
+
+    if (report.getPlayer() == null) {
+        System.out.println("No valid player records.");
+        return;
+    }
+
+    System.out.println("Player: " + report.getPlayer().getFullName());
+    System.out.println("Goals : " + report.getGoals());
+
+    int month = InputUtil.readIntInRange(sc,
+            "Enter month (1-12): ", 1, 12);
+
+    int year = InputUtil.readIntMin(sc,
+            "Enter year: ", 2000);
+
+    System.out.println("\n===== PLAYERS SORTED BY PERFORMANCE POINTS =====");
 
     List<Player> sortedPlayers =
-            reportService.sortPlayersByPerformanceDesc(playerService.getPlayers());
+            reportService.sortPlayersByPerformanceDesc(
+                    playerService.getPlayers(),
+                    month,
+                    year);
 
     int rank = 1;
 
     for (Player player : sortedPlayers) {
 
         int totalPoints =
-                reportService.calculateTotalPerformancePoints(player);
+                reportService.calculateMonthlyPerformancePoints(
+                        player,
+                        month,
+                        year);
 
-        System.out.printf("%-3d %-20s %-10d\n",
+        System.out.printf("%-3d %-20s %-10d%n",
                 rank++,
                 player.getFullName(),
                 totalPoints);
     }
-    }
+}
+
 
     
 
